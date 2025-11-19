@@ -1,0 +1,31 @@
+{
+  "name": "sst-v3-live-lambda-demo",
+  "version": "1.0.0",
+  "description": "SST v3 Live Lambda Development Demo with TypeScript",
+  "type": "module",
+  "scripts": {
+    "dev": "sst dev",
+    "deploy": "sst deploy",
+    "remove": "sst remove",
+    "typecheck": "tsc --noEmit",
+    "test": "./test-api.sh",
+    "test:quick": "pnpm run test:hello && pnpm run test:calculate && pnpm run test:random",
+    "test:hello": "echo '\n🧪 Testing GET /hello endpoint...' && curl -i $(sst show Api --outputs --stage dev 2>/dev/null | grep ApiEndpoint | cut -d '\"' -f 4)/hello",
+    "test:calculate": "echo '\n🧪 Testing POST /calculate endpoint...' && curl -i -X POST -H 'Content-Type: application/json' -d '{\"a\": 5, \"b\": 3, \"operation\": \"add\"}' $(sst show Api --outputs --stage dev 2>/dev/null | grep ApiEndpoint | cut -d '\"' -f 4)/calculate",
+    "test:random": "echo '\n🧪 Testing GET /random endpoint...' && curl -i $(sst show Api --outputs --stage dev 2>/dev/null | grep ApiEndpoint | cut -d '\"' -f 4)/random"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "packageManager": "pnpm@10.0.0",
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.145",
+    "@types/node": "^22.9.0",
+    "sst": "^3.3.29",
+    "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "aws-lambda": "^1.0.7"
+  }
+}

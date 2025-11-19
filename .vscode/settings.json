@@ -1,0 +1,38 @@
+{
+  // TypeScript
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+
+  // Editor
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+
+  // Files
+  "files.exclude": {
+    "**/.sst": true,
+    "**/node_modules": true,
+    "**/dist": true
+  },
+
+  // Search
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/.sst": true,
+    "**/dist": true,
+    "**/pnpm-lock.yaml": true
+  },
+
+  // Terminal
+  "terminal.integrated.env.osx": {
+    "SST_DEBUG": "1"
+  },
+  "terminal.integrated.env.linux": {
+    "SST_DEBUG": "1"
+  },
+  "terminal.integrated.env.windows": {
+    "SST_DEBUG": "1"
+  }
+}
